@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetAI — Automation pour cliniques vétérinaires</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:#0F172A;line-height:1.7;overflow-x:hidden}
+:root{--g:#16A34A;--gl:#DCFCE7;--gd:#15803D;--b:#2563EB;--bl:#DBEAFE;--v:#7C3AED;--vl:#EDE9FE;--a:#F59E0B;--al:#FEF3C7;--r:#EF4444;--bg2:#F8FAFC;--brd:#E2E8F0;--t2:#475569;--t3:#94A3B8;--rd:12px}
+.ctn{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:var(--b);text-decoration:none}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes countUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}60%{transform:translateY(-4px)}}
+@keyframes typewriter{from{width:0}to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes ripple{0%{transform:scale(1);opacity:.4}100%{transform:scale(2.5);opacity:0}}
+@keyframes rotateIn{from{opacity:0;transform:rotate(-10deg) scale(.9)}to{opacity:1;transform:rotate(0) scale(1)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal.vis{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal-l.vis{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(50px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal-r.vis{opacity:1;transform:translateX(0)}
+.reveal-s{opacity:0;transform:scale(.85);transition:all .6s cubic-bezier(.4,0,.2,1)}.reveal-s.vis{opacity:1;transform:scale(1)}
+.stagger>*{opacity:0;transform:translateY(30px);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.stagger.vis>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.05s}
+.stagger.vis>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.15s}
+.stagger.vis>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.25s}
+.stagger.vis>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.35s}
+.stagger.vis>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.45s}
+.stagger.vis>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.55s}
+.stagger.vis>*:nth-child(7){opacity:1;transform:translateY(0);transition-delay:.65s}
+
+/* ═══ 3D CARD TILT ═══ */
+.tilt{transition:transform .3s ease,box-shadow .3s ease}.tilt:hover{transform:perspective(800px) rotateY(-3deg) rotateX(3deg) translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+
+/* ═══ HERO ═══ */
+.hero{padding:80px 0 60px;text-align:center;background:linear-gradient(180deg,#ECFDF5 0%,#fff 60%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(22,163,74,.08) 0%,transparent 70%);animation:float 6s ease-in-out infinite}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:#fff;border:1px solid var(--brd);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--t2);margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.06);animation:fadeUp .8s ease-out}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--g);position:relative}.hero-badge .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:var(--g);animation:ripple 2s infinite}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.08;letter-spacing:-0.03em;margin-bottom:16px;animation:fadeUp .8s ease-out .1s both}
+.hero h1 span{background:linear-gradient(135deg,var(--g),var(--b),var(--g));background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 4s ease infinite}
+.hero-sub{font-size:1.1rem;color:var(--t2);max-width:640px;margin:0 auto 28px;animation:fadeUp .8s ease-out .2s both}
+
+/* ═══ VIDEO INTÉGRÉE ═══ */
+.hero-video{max-width:340px;margin:0 auto 28px;border-radius:16px;overflow:hidden;box-shadow:0 10px 36px rgba(0,0,0,.12);animation:scaleIn .8s ease-out .3s both;position:relative}
+.hero-video video{display:block;width:100%;border-radius:16px;image-rendering:high-quality}
+.hero-video::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 24px rgba(0,0,0,.05);pointer-events:none}
+
+/* ═══ STATS HERO ═══ */
+.hero-stats{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;animation:fadeUp .8s ease-out .4s both}
+.h-stat{text-align:center;padding:12px 16px;background:#fff;border-radius:12px;border:1px solid var(--brd);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.3s;min-width:100px}
+.h-stat:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.h-stat .val{font-size:1.8rem;font-weight:900;color:var(--g)}
+.h-stat .lab{font-size:.75rem;color:var(--t3);font-weight:600}
+.counter{display:inline-block}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:64px 0}.sec-a{background:var(--bg2)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:8px}
+.sec-head p{color:var(--t2);max-width:600px;margin:0 auto}
+
+/* ═══ PAIN CARDS ═══ */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:700px){.pain-grid{grid-template-columns:1fr}}
+.pain-card{padding:24px;border-radius:var(--rd);text-align:center;transition:.3s;cursor:default}
+.pain-card:hover{transform:translateY(-6px)}
+.pain-card.red{background:#FEE2E2;border:1px solid #FECACA}.pain-card.amber{background:var(--al);border:1px solid #FDE68A}.pain-card.green{background:var(--gl);border:1px solid #BBF7D0}
+.pain-card .icon{font-size:2.4rem;margin-bottom:10px;display:block;animation:float 3s ease-in-out infinite}
+.pain-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.pain-card p{font-size:.88rem;color:var(--t2)}
+.pain-card .num{font-size:1.6rem;font-weight:900;margin-top:10px}
+.pain-card .analogy{font-size:.82rem;color:var(--t2);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.1)}
+
+/* ═══ HOW IT WORKS — VERTICAL STEPS ═══ */
+.steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:0 auto}
+@media(max-width:600px){.steps-grid{grid-template-columns:1fr}}
+.step-card{padding:24px;background:#fff;border:1px solid var(--brd);border-radius:var(--rd);transition:.3s;position:relative;overflow:hidden}
+.step-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-4px)}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:.4s;transform:scaleX(0);transform-origin:left}
+.step-card:hover::before{transform:scaleX(1)}
+.step-card:nth-child(1)::before{background:var(--g)}.step-card:nth-child(2)::before{background:var(--b)}.step-card:nth-child(3)::before{background:var(--v)}.step-card:nth-child(4)::before{background:var(--a)}
+.step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:.85rem;margin-bottom:10px}
+.step-card h4{font-size:.95rem;margin-bottom:4px}.step-card p{font-size:.84rem;color:var(--t2)}
+
+/* ═══ FEATURE CARDS ═══ */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.feat-grid{grid-template-columns:1fr}}
+.feat{padding:24px;border:1px solid var(--brd);border-radius:var(--rd);background:#fff;position:relative;overflow:hidden;transition:.4s}
+.feat:hover{border-color:var(--g);box-shadow:0 8px 24px rgba(22,163,74,.1)}
+.feat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g),var(--b));transform:scaleX(0);transform-origin:left;transition:.4s}.feat:hover::before{transform:scaleX(1)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:12px;transition:.3s}
+.feat:hover .feat-icon{transform:scale(1.1) rotate(-3deg)}
+.feat h4{font-size:.95rem;margin-bottom:6px}.feat p{font-size:.84rem;color:var(--t2)}.feat .analogy{font-size:.8rem;color:var(--g);font-weight:600;margin-top:8px;padding:6px 10px;background:var(--gl);border-radius:6px;display:inline-block}
+
+/* ═══ ANIMATED COUNTER BAR ═══ */
+.roi-box{background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border:2px solid var(--g);border-radius:16px;padding:32px;text-align:center;margin:40px 0}
+.roi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media(max-width:600px){.roi-grid{grid-template-columns:repeat(2,1fr)}}
+.roi-item{padding:16px 8px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.3s}
+.roi-item:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.roi-item .rv{font-size:1.5rem;font-weight:900}.roi-item .rl{font-size:.72rem;color:var(--t3);font-weight:600;margin-top:4px}
+
+/* ═══ PROGRESS BARS ═══ */
+.prog-wrap{margin:8px 0}.prog-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;margin-bottom:4px}
+.prog-bar{height:10px;background:#E2E8F0;border-radius:5px;overflow:hidden}.prog-fill{height:100%;border-radius:5px;transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0}
+
+/* ═══ PRICING ═══ */
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start}
+@media(max-width:700px){.price-grid{grid-template-columns:1fr}}
+.price-card{padding:28px;border:1px solid var(--brd);border-radius:16px;background:#fff;text-align:center;transition:.4s;position:relative}
+.price-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.price-card.feat-p{border:2px solid var(--g);transform:scale(1.02)}.price-card.feat-p:hover{transform:scale(1.02) translateY(-8px)}
+.price-card.feat-p::before{content:'RECOMMANDE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:3px 16px;border-radius:12px;font-size:.7rem;font-weight:700;letter-spacing:.04em;animation:bounce 2s infinite}
+.price-name{font-size:.85rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.price-val{font-size:2.4rem;font-weight:900;margin-bottom:2px}.price-val span{font-size:.85rem;font-weight:600;color:var(--t3)}
+.price-desc{font-size:.82rem;color:var(--t3);margin-bottom:16px}
+.price-list{list-style:none;padding:0;text-align:left;margin-bottom:20px}
+.price-list li{padding:6px 0;font-size:.85rem;color:var(--t2);display:flex;gap:8px;align-items:center}
+.price-list li::before{content:'✓';color:var(--g);font-weight:700;font-size:.85rem}
+.price-cta{display:block;width:100%;padding:13px;border:none;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;transition:.3s;text-align:center;text-decoration:none}
+.price-cta-g{background:var(--g);color:#fff}.price-cta-g:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.price-cta-o{background:#fff;color:var(--g);border:2px solid var(--g)}.price-cta-o:hover{background:var(--gl)}
+
+
+/* ═══ FAQ ═══ */
+.faq{margin-bottom:8px;border-radius:var(--rd);overflow:hidden;border:1px solid var(--brd);transition:.3s}
+.faq:hover{border-color:var(--g)}
+.faq-q{padding:16px 20px;background:#fff;cursor:pointer;font-weight:600;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+.faq-q:hover{background:var(--bg2)}
+.faq-q .arrow{transition:.3s;font-size:1.2rem;color:var(--t3)}
+.faq.open .faq-q .arrow{transform:rotate(180deg);color:var(--g)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .3s;padding:0 20px}
+.faq.open .faq-a{max-height:500px;padding:0 20px 16px}
+.faq-a p{font-size:.88rem;color:var(--t2);line-height:1.7}
+
+/* ═══ TRUST BADGES ═══ */
+.trust{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:32px 0}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--t2);font-weight:600}
+.trust-icon{width:36px;height:36px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+
+/* ═══ CTA ═══ */
+.cta-box{text-align:center;padding:48px 24px;background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border-radius:16px;margin:40px 0;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(22,163,74,.04) 0%,transparent 50%);animation:float 10s ease-in-out infinite}
+.cta-btn{display:inline-block;padding:16px 44px;background:linear-gradient(135deg,var(--g),#0EA5E9);color:#fff;border-radius:10px;font-weight:800;font-size:1.05rem;text-decoration:none;transition:.3s;position:relative;overflow:hidden}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,163,74,.3)}
+.cta-btn::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:.5s}.cta-btn:hover::after{left:100%}
+
+
+.foot{padding:24px 0;text-align:center;border-top:1px solid var(--brd)}.foot p{font-size:.75rem;color:var(--t3)}
+</style>
+</head>
+<body>
+
+
+<!-- ═══ NAV STICKY ═══ -->
+<nav style="position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);padding:0 24px;">
+  <div style="max-width:960px;margin:0 auto;display:flex;align-items:center;height:50px;gap:6px;overflow-x:auto;scrollbar-width:none;">
+    <a href="#" style="font-weight:800;font-size:.9rem;color:#0F172A;margin-right:12px;white-space:nowrap;">Vet<span style="color:var(--g)">AI</span></a>
+    <a href="#pain-grid" style="font-size:.76rem;font-weight:500;color:var(--t2);padding:5px 8px;border-radius:6px;white-space:nowrap;transition:.2s;">Problème</a>
+    <a href="#feat-grid" style="font-size:.76rem;font-weight:500;color:var(--t2);padding:5px 8px;border-radius:6px;white-space:nowrap;">Automations</a>
+    <a href="#pricing" style="font-size:.76rem;font-weight:500;color:var(--t2);padding:5px 8px;border-radius:6px;white-space:nowrap;">Tarifs</a>
+    <a href="#faq" style="font-size:.76rem;font-weight:500;color:var(--t2);padding:5px 8px;border-radius:6px;white-space:nowrap;">FAQ</a>
+    <a href="#contact" style="font-size:.76rem;font-weight:600;color:#fff;padding:6px 14px;border-radius:8px;white-space:nowrap;background:var(--g);margin-left:auto;">Réserver un appel →</a>
+  </div>
+</nav>
+
+<!-- ═══ URGENCY BANNER ═══ -->
+<div style="background:linear-gradient(90deg,var(--g),#0EA5E9);padding:8px 16px;text-align:center;color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.02em;">
+  ⚡ <span id="urgency-text">Offre premiers adopteurs : audit offert (500€) + 1er mois gratuit</span> — <span style="text-decoration:underline;cursor:pointer;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Réserver maintenant</span>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="ctn">
+    <div class="hero-badge"><span class="dot"></span> 10 places disponibles — Offre premiers adopteurs</div>
+    <h1>L'IA qui fait gagner <span>10h par semaine</span><br>à votre clinique.</h1>
+    <p class="hero-sub">Rappels vaccins, no-shows, avis Google — automatisés. Vous gardez le contrôle, l'IA gère le reste.</p>
+
+    <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:28px;">
+      <!-- LEFT SIDE FEATURES -->
+      <div style="display:flex;flex-direction:column;gap:12px;animation:slideL .8s ease-out .4s both;">
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite;">
+          <span style="font-size:1.3rem;">🐕</span>
+          <div><strong style="font-size:.78rem;">Rappels vaccins</strong><br><span style="color:var(--t3);font-size:.7rem;">Auto email + SMS</span></div>
+        </div>
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite .5s;">
+          <span style="font-size:1.3rem;">🐾</span>
+          <div><strong style="font-size:.78rem;">Anti no-show</strong><br><span style="color:var(--t3);font-size:.7rem;">-40% absences</span></div>
+        </div>
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite 1s;">
+          <span style="font-size:1.3rem;">🐈</span>
+          <div><strong style="font-size:.78rem;">Avis Google</strong><br><span style="color:var(--t3);font-size:.7rem;">+10 avis 5★/mois</span></div>
+        </div>
+      </div>
+
+      <!-- VIDEO CENTER -->
+      <div class="hero-video">
+        <video autoplay muted loop playsinline>
+          <source src="video.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- RIGHT SIDE FEATURES -->
+      <div style="display:flex;flex-direction:column;gap:12px;animation:slideR .8s ease-out .4s both;">
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite .3s;">
+          <span style="font-size:1.3rem;">🩺</span>
+          <div><strong style="font-size:.78rem;">Sync outils</strong><br><span style="color:var(--t3);font-size:.7rem;">Zéro double saisie</span></div>
+        </div>
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite .8s;">
+          <span style="font-size:1.3rem;">🐶</span>
+          <div><strong style="font-size:.78rem;">Briefing 8h</strong><br><span style="color:var(--t3);font-size:.7rem;">Tout en 2 min</span></div>
+        </div>
+        <div class="tilt" style="padding:12px 16px;background:#fff;border:1px solid var(--brd);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.04);font-size:.8rem;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite 1.3s;">
+          <span style="font-size:1.3rem;">🐰</span>
+          <div><strong style="font-size:.78rem;">Veille réputation</strong><br><span style="color:var(--t3);font-size:.7rem;">Alerte &lt;30min</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats stagger" id="hero-stats">
+      <div class="h-stat"><div class="val"><span class="counter" data-target="40">0</span>%</div><div class="lab">No-shows éliminés</div></div>
+      <div class="h-stat"><div class="val"><span class="counter" data-target="10">0</span>+</div><div class="lab">Avis Google/mois</div></div>
+      <div class="h-stat"><div class="val"><span class="counter" data-target="700">0</span>€</div><div class="lab">CA récupéré/mois</div></div>
+      <div class="h-stat"><div class="val">~<span class="counter" data-target="5">0</span>€</div><div class="lab">Coût infra/mois</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BADGES ═══ -->
+<div class="ctn reveal">
+  <div class="trust">
+    <div class="trust-item"><div class="trust-icon">🔒</div> Conforme RGPD</div>
+    <div class="trust-item"><div class="trust-icon">⚡</div> Opérationnel en 10 jours</div>
+    <div class="trust-item"><div class="trust-icon">🎯</div> ROI garanti 30 jours</div>
+    <div class="trust-item"><div class="trust-icon">🇫🇷</div> Support français</div>
+    <div class="trust-item"><div class="trust-icon">🚫</div> Zéro engagement</div>
+  </div>
+</div>
+
+<!-- ═══ PROBLÈME — AVEC ANALOGIES ═══ -->
+<section class="sec sec-a">
+  <div class="ctn">
+    <div class="sec-head reveal">
+      <h2>Vous reconnaissez-vous ?</h2>
+      <p>3 problèmes que chaque clinique vétérinaire connaît — et que personne ne résout.</p>
+    </div>
+    <div class="pain-grid stagger" id="pain-grid">
+      <div class="pain-card red tilt">
+        <span class="icon">💉</span>
+        <h3>Rappels vaccins oubliés</h3>
+        <p>50% des chiens et 75% des chats n'ont pas leurs vaccins à jour. Chaque rappel oublié = 60-100€ perdus.</p>
+        <div class="num" style="color:var(--r)">105 000€/an</div>
+        <p style="font-size:.78rem;color:var(--t3)">perdu par clinique de 3 vétos</p>
+        <div class="analogy">💡 C'est comme si votre boulanger oubliait de cuire 1 baguette sur 2. Sauf que la baguette vaut 87€.</div>
+      </div>
+      <div class="pain-card amber tilt">
+        <span class="icon">🚫</span>
+        <h3>No-shows à répétition</h3>
+        <p>10 à 20% de vos RDV sont des no-shows. 5 créneaux vides par semaine à 40€ chacun.</p>
+        <div class="num" style="color:var(--a)">10 400€/an</div>
+        <p style="font-size:.78rem;color:var(--t3)">de créneaux perdus</p>
+        <div class="analogy">💡 Imaginez un restaurant qui réserve 10 tables par soir mais 2 ne viennent jamais. Sans prévenir. Chaque soir.</div>
+      </div>
+      <div class="pain-card green tilt">
+        <span class="icon">⭐</span>
+        <h3>Avis Google insuffisants</h3>
+        <p>25 avis en moyenne. 92% des propriétaires consultent Google avant de choisir. 50% changent de clinique via les avis.</p>
+        <div class="num" style="color:var(--g)">1,87 avis/mois</div>
+        <p style="font-size:.78rem;color:var(--t3)">rythme naturel sans outil</p>
+        <div class="analogy">💡 C'est comme un magasin avec une vitrine vide. Les gens passent devant, regardent... et vont chez le voisin qui a de belles affiches.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AVANT / APRÈS (condensé) ═══ -->
+<section class="sec">
+  <div class="ctn">
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:0 auto;">
+      <div style="padding:20px;background:#FEE2E2;border-radius:var(--rd);font-size:.85rem;color:var(--t2);">
+        <h4 style="color:var(--r);margin-bottom:8px;font-size:.9rem;">❌ Aujourd'hui</h4>
+        <ul style="padding-left:14px;line-height:1.9;">
+          <li>ASV appelle un par un (5-8h/sem)</li>
+          <li>50% des rappels vaccins oubliés</li>
+          <li>10-20% de no-shows</li>
+          <li>25 avis Google en moyenne</li>
+        </ul>
+      </div>
+      <div style="padding:20px;background:var(--gl);border-radius:var(--rd);font-size:.85rem;color:var(--t2);">
+        <h4 style="color:var(--gd);margin-bottom:8px;font-size:.9rem;">✅ Avec VetAI</h4>
+        <ul style="padding-left:14px;line-height:1.9;">
+          <li><strong>Rappels auto</strong> email + SMS</li>
+          <li><strong>+15 rappels/mois</strong> récupérés</li>
+          <li><strong>-40% no-shows</strong></li>
+          <li><strong>10+ avis 5★/mois</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMENT ÇA MARCHE — TIMELINE ═══ -->
+<section class="sec sec-a">
+  <div class="ctn">
+    <div class="sec-head reveal"><h2>Comment ça marche ?</h2><p>En 4 étapes simples. Vous ne touchez à rien.</p></div>
+    <div class="steps-grid stagger">
+      <div class="step-card tilt">
+        <div class="step-num" style="background:var(--g)">1</div>
+        <h4>📞 Appel de 15 min</h4>
+        <p>On analyse votre situation : combien de no-shows, combien de rappels manuels, combien d'avis Google. C'est comme un diagnostic chez le médecin — mais pour votre clinique.</p>
+      </div>
+      <div class="step-card tilt">
+        <div class="step-num" style="background:var(--b)">2</div>
+        <h4>🔧 On configure tout (J1-J10)</h4>
+        <p>On branche nos automations à votre agenda et base animaux. Comme un plombier qui installe un système d'arrosage automatique — vous n'arrosez plus à la main.</p>
+      </div>
+      <div class="step-card tilt">
+        <div class="step-num" style="background:var(--v)">3</div>
+        <h4>🚀 Go Live — ça tourne</h4>
+        <p>Les rappels partent tout seuls. Les avis se collectent. Les no-shows baissent. C'est comme un pilote automatique — l'avion vole, vous profitez du paysage.</p>
+      </div>
+      <div class="step-card tilt">
+        <div class="step-num" style="background:var(--a)">4</div>
+        <h4>📊 Rapport mensuel</h4>
+        <p>Chaque mois on vous montre les résultats : rappels récupérés, no-shows évités, avis collectés. C'est votre bulletin de notes — mais il est toujours bon.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LES 7 AUTOMATIONS ═══ -->
+<section class="sec">
+  <div class="ctn">
+    <div class="sec-head reveal"><h2>7 automations qui travaillent pour vous 24/7</h2><p>Chacune résout un problème précis. Ensemble, elles transforment votre clinique.</p></div>
+    <div class="feat-grid stagger" id="feat-grid">
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:var(--gl);color:var(--g)">💉</div>
+        <h4>VetRemind — Rappels Vaccins</h4>
+        <p>Email J-30, SMS J-7, SMS J-1 pour chaque animal. + vermifuge trimestriel + antiparasitaires saisonniers + contrôle annuel. 4 types de rappels, zéro oubli.</p>
+        <div class="analogy">💡 Comme un assistant personnel qui connaît chaque animal par son nom et n'oublie JAMAIS un anniversaire.</div>
+      </div>
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:var(--bl);color:var(--b)">📅</div>
+        <h4>VetBooking — Anti No-Show</h4>
+        <p>Email rappel J-1 + SMS H-2 avec confirmation. Annulation ? Le prochain en waitlist est notifié. No-show ? SMS de suivi automatique.</p>
+        <div class="analogy">💡 Comme l'alarme de votre téléphone — mais pour vos patients. Impossible de l'ignorer, lu en 4 minutes.</div>
+      </div>
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:var(--al);color:var(--a)">⭐</div>
+        <h4>VetReview — Avis Google</h4>
+        <p>SMS 4h post-visite. Content → lien Google direct. Mécontent → formulaire privé + alerte véto. Votre réputation monte, jamais descend.</p>
+        <div class="analogy">💡 Comme un videur à l'entrée d'un club — les bonnes ondes passent, les mauvaises sont gérées en privé.</div>
+      </div>
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:var(--vl);color:var(--v)">🔄</div>
+        <h4>VetSync — Synchronisation</h4>
+        <p>Un changement dans un outil se propage partout. Agenda, CRM, facturation — fini la double saisie, votre ASV récupère 5h/semaine.</p>
+        <div class="analogy">💡 Comme des vases communicants — versez dans l'un, tous les autres se remplissent au même niveau.</div>
+      </div>
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:#E0F2FE;color:#0EA5E9">📊</div>
+        <h4>VetPulse — Briefing Quotidien</h4>
+        <p>Chaque matin à 8h : RDV du jour, CA de la veille, avis récents, rappels envoyés, alertes anomalies, suggestion IA. 2 minutes de lecture.</p>
+        <div class="analogy">💡 Comme le journal du matin — mais uniquement les infos qui comptent pour VOTRE clinique.</div>
+      </div>
+      <div class="feat tilt">
+        <div class="feat-icon" style="background:#FCE7F3;color:#E11D48">📝</div>
+        <h4>VetProof — Témoignages Auto</h4>
+        <p>Formulaire automatique 48h post-traitement. 3 questions. L'IA formate en témoignage publiable (site web + réseaux sociaux + PDF). Score NPS calculé.</p>
+        <div class="analogy">💡 Comme un journaliste qui interview vos clients satisfaits et publie l'article tout seul.</div>
+      </div>
+      <div class="feat tilt" style="grid-column:1/-1">
+        <div class="feat-icon" style="background:#F1F5F9;color:#0F172A">🛡️</div>
+        <h4>VetGuard — Veille Réputation</h4>
+        <p>Surveillance Google 24/7 de votre clinique + 3-5 concurrents. Alerte SMS en -30 min si avis négatif. Rapport benchmark chaque lundi.</p>
+        <div class="analogy">💡 Comme un système d'alarme pour votre réputation — il veille pendant que vous dormez, et il crie si quelqu'un attaque.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING (juste après les offres) ═══ -->
+<section class="sec sec-a" id="pricing">
+  <div class="ctn">
+    <div class="sec-head reveal"><h2>Tarifs simples. Résultats mesurables.</h2><p>Pas d'engagement. Résultats visibles en 30 jours ou remboursé.</p></div>
+    <div class="price-grid stagger" id="price-grid">
+      <div class="price-card tilt">
+        <div class="price-name">Essentiel</div>
+        <div class="price-val">79€<span>/mois</span></div>
+        <div class="price-desc">L'indispensable pour chaque clinique</div>
+        <ul class="price-list">
+          <li>Rappels vaccins auto (email + SMS)</li>
+          <li>Rappels RDV anti no-show (J-1 + H-2)</li>
+          <li>Collecte avis Google post-visite</li>
+          <li>Configuration complète incluse</li>
+          <li>Support email (réponse 24h)</li>
+        </ul>
+        <p style="font-size:.78rem;color:var(--t3);margin-bottom:12px;font-style:italic;">💡 Comme Netflix Basic — l'essentiel, ça fait le job.</p>
+        <a href="#contact" class="price-cta price-cta-o">Commencer →</a>
+      </div>
+      <div class="price-card feat-p tilt">
+        <div class="price-name">Pro</div>
+        <div class="price-val" style="color:var(--g)">199€<span>/mois</span></div>
+        <div class="price-desc">Gestion complète — le plus populaire</div>
+        <ul class="price-list">
+          <li><strong>Tout Essentiel +</strong></li>
+          <li>Campagnes vermifuge auto</li>
+          <li>Antiparasitaires saisonniers</li>
+          <li>Synchronisation multi-outils</li>
+          <li>Briefing quotidien intelligent</li>
+          <li>Témoignages auto (NPS + IA)</li>
+          <li>Dashboard suivi patients</li>
+          <li>Support prioritaire</li>
+        </ul>
+        <p style="font-size:.78rem;color:var(--t3);margin-bottom:12px;font-style:italic;">💡 Comme un assistant mi-temps — pour 5x moins cher.</p>
+        <a href="#contact" class="price-cta price-cta-g">Choisir Pro →</a>
+      </div>
+      <div class="price-card tilt">
+        <div class="price-name">Premium</div>
+        <div class="price-val">299€<span>/mois</span></div>
+        <div class="price-desc">L'expérience complète done-for-you</div>
+        <ul class="price-list">
+          <li><strong>Tout Pro +</strong></li>
+          <li>Veille réputation 24/7</li>
+          <li>Benchmark concurrents hebdo</li>
+          <li>Alerte avis négatif SMS &lt;30min</li>
+          <li>Relance patients inactifs (+12 mois)</li>
+          <li>Reporting PDF mensuel</li>
+          <li>Support dédié + call mensuel</li>
+        </ul>
+        <p style="font-size:.78rem;color:var(--t3);margin-bottom:12px;font-style:italic;">💡 Un directeur marketing — qui ne dort jamais.</p>
+        <a href="#contact" class="price-cta price-cta-o">Choisir Premium →</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--t3);margin-top:16px">Pas d'engagement — résiliable à tout moment. Coût infra réel : ~3-5€/mois.</p>
+  </div>
+</section>
+
+<!-- ═══ ROI — ANIMATED ═══ -->
+<section class="sec sec-a">
+  <div class="ctn">
+    <div class="roi-box reveal-s">
+      <h3 style="color:var(--gd);margin-bottom:4px;">Ce que ça rapporte concrètement</h3>
+      <p style="font-size:.92rem;color:var(--t2)">Pour une clinique de 2-3 vétérinaires avec le plan Pro :</p>
+      <div class="roi-grid stagger" id="roi-grid">
+        <div class="roi-item"><div class="rv" style="color:var(--g)"><span class="counter" data-target="700">0</span>€</div><div class="rl">CA vaccins récupéré/mois<br><span style="font-size:.65rem;color:var(--t3)">10 rappels × 70€</span></div></div>
+        <div class="roi-item"><div class="rv" style="color:var(--b)"><span class="counter" data-target="500">0</span>€</div><div class="rl">No-shows évités/mois<br><span style="font-size:.65rem;color:var(--t3)">3 créneaux/sem × 40€</span></div></div>
+        <div class="roi-item"><div class="rv" style="color:var(--a)"><span class="counter" data-target="200">0</span>€+</div><div class="rl">Nouveaux clients via avis<br><span style="font-size:.65rem;color:var(--t3)">2-3 nouveaux patients</span></div></div>
+        <div class="roi-item"><div class="rv" style="color:var(--g)">= <span class="counter" data-target="1400">0</span>€</div><div class="rl">Total récupéré/mois<br><strong style="color:var(--gd);font-size:.75rem">ROI 7x</strong></div></div>
+      </div>
+
+      <div style="max-width:500px;margin:24px auto 0;">
+        <div class="prog-wrap"><div class="prog-label"><span>Votre investissement</span><span style="color:var(--b)">199€/mois</span></div><div class="prog-bar"><div class="prog-fill" data-width="14" style="background:var(--b)"></div></div></div>
+        <div class="prog-wrap"><div class="prog-label"><span>Ce que vous récupérez</span><span style="color:var(--g)">1 400€/mois</span></div><div class="prog-bar"><div class="prog-fill" data-width="100" style="background:linear-gradient(90deg,var(--g),#0EA5E9)"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CALCULATEUR ROI INTERACTIF ═══ -->
+<section class="sec sec-a">
+  <div class="ctn">
+    <div class="sec-head reveal"><h2>Calculez votre ROI en 10 secondes</h2><p>Déplacez les curseurs pour voir combien vous récupérez.</p></div>
+    <div class="reveal-s" style="max-width:600px;margin:0 auto;background:#fff;border:2px solid var(--g);border-radius:16px;padding:32px;box-shadow:0 8px 24px rgba(22,163,74,.08);">
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span>Rappels vaccins oubliés par mois</span>
+          <span style="color:var(--g);font-weight:800;" id="calc-rappels-val">10</span>
+        </label>
+        <input type="range" min="0" max="50" value="10" id="calc-rappels" style="width:100%;accent-color:var(--g);height:8px;cursor:pointer;" oninput="updateCalc()">
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--t3);"><span>0</span><span>50</span></div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span>No-shows par semaine</span>
+          <span style="color:var(--b);font-weight:800;" id="calc-noshow-val">3</span>
+        </label>
+        <input type="range" min="0" max="20" value="3" id="calc-noshow" style="width:100%;accent-color:var(--b);height:8px;cursor:pointer;" oninput="updateCalc()">
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--t3);"><span>0</span><span>20</span></div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <label style="font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span>Consultation moyenne (€)</span>
+          <span style="color:var(--v);font-weight:800;" id="calc-consult-val">60</span>€
+        </label>
+        <input type="range" min="30" max="150" value="60" step="5" id="calc-consult" style="width:100%;accent-color:var(--v);height:8px;cursor:pointer;" oninput="updateCalc()">
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--t3);"><span>30€</span><span>150€</span></div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:.82rem;color:var(--t2);margin-bottom:8px;">Vous récupérez chaque mois :</div>
+        <div style="font-size:3rem;font-weight:900;color:var(--g);line-height:1;" id="calc-total">1 120€</div>
+        <div style="font-size:.85rem;color:var(--t2);margin-top:6px;">soit <strong id="calc-roi" style="color:var(--g);">14x</strong> votre investissement de 79€/mois</div>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.8rem;">
+          <div style="padding:8px;background:#fff;border-radius:8px;"><span style="font-weight:800;color:var(--g);" id="calc-vaccins">600€</span><br><span style="color:var(--t3);font-size:.72rem;">Rappels vaccins</span></div>
+          <div style="padding:8px;background:#fff;border-radius:8px;"><span style="font-weight:800;color:var(--b);" id="calc-noshows">520€</span><br><span style="color:var(--t3);font-size:.72rem;">No-shows évités</span></div>
+        </div>
+      </div>
+
+      <a href="#contact" style="display:block;text-align:center;margin-top:16px;padding:12px;background:var(--g);color:#fff;border-radius:10px;font-weight:700;font-size:.92rem;text-decoration:none;transition:.3s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 16px rgba(22,163,74,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">Récupérer cet argent →</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ═══ OFFRE PREMIERS ADOPTEURS ═══ -->
+<section class="sec sec-a">
+  <div class="ctn reveal-s">
+    <div style="background:linear-gradient(135deg,#ECFDF5,#F0FDF4);border:2px solid var(--g);border-radius:16px;padding:36px;text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:10px;right:10px;background:var(--r);color:#fff;padding:4px 12px;border-radius:8px;font-size:.72rem;font-weight:700;animation:pulse 2s infinite">PLACES LIMITÉES</div>
+      <h2 style="color:var(--gd);margin-bottom:8px">🚀 Offre Premiers Adopteurs — 10 places</h2>
+      <p style="margin-bottom:20px;color:var(--t2)">Les 10 premières cliniques reçoivent :</p>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+        <div style="padding:14px 20px;background:#fff;border-radius:12px;font-size:.88rem;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.3s" class="tilt"><strong>🎁 Audit offert</strong><br><span style="font-size:.78rem;color:var(--t3)">Valeur 500€</span></div>
+        <div style="padding:14px 20px;background:#fff;border-radius:12px;font-size:.88rem;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.3s" class="tilt"><strong>🆓 1er mois offert</strong><br><span style="font-size:.78rem;color:var(--t3)">Si engagement 3 mois</span></div>
+        <div style="padding:14px 20px;background:#fff;border-radius:12px;font-size:.88rem;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.3s" class="tilt"><strong>🔒 Tarif bloqué 12 mois</strong><br><span style="font-size:.78rem;color:var(--t3)">Pas d'augmentation</span></div>
+      </div>
+      <a href="#contact" class="cta-btn">Réserver ma place →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ DÉTAILLÉE ═══ -->
+<section class="sec" id="faq">
+  <div class="ctn">
+    <div class="sec-head reveal"><h2>Questions fréquentes</h2><p>On répond à tout. Pas de zones grises.</p></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Combien de temps pour mettre en place ? <span class="arrow">▼</span></div><div class="faq-a"><p>10 jours ouvrés maximum. Jour 1-2 : on récupère vos accès (agenda, base animaux, Google Business). Jour 3-7 : on configure les 3 à 7 workflows selon votre pack. Jour 8-9 : tests en conditions réelles avec de vraies données. Jour 10 : go live. Pendant toute la mise en place, <strong>vous ne faites rien</strong> — on s'occupe de tout. C'est comme appeler un plombier : vous ouvrez la porte, il installe, vous profitez de l'eau chaude.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Est-ce compatible avec mon logiciel (Vetocom, Vetup, GMVet, Bourgelat) ? <span class="arrow">▼</span></div><div class="faq-a"><p><strong>Oui, avec tous.</strong> On travaille avec un export CSV de votre base animaux — tous les PMS le permettent (Vetocom, Vetup, GMVet, Bourgelat, Epivet, Alizée). Pour les logiciels qui offrent une API, on peut même se connecter directement pour une synchronisation en temps réel. Et si votre logiciel n'est pas dans la liste, on trouvera une solution — on n'a encore jamais été bloqués.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Est-ce conforme RGPD ? Je ne veux pas de problèmes. <span class="arrow">▼</span></div><div class="faq-a"><p>100% conforme. <strong>Base légale :</strong> les rappels vaccins relèvent de l'intérêt légitime (Art. 6 RGPD) et de la prévention santé animale (Art. R242-33 Code Rural). Chaque SMS/email contient un lien de désinscription fonctionnel. Les données animaux ne sont PAS des données de santé humaine — pas besoin de certification HDS. On ne touche jamais aux données médicales, uniquement aux données de contact (nom, téléphone, email du propriétaire). C'est comme envoyer une carte postale de rappel vaccin — mais en version digitale, instantanée, et traçable.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Combien ça coûte vraiment ? Il y a des frais cachés ? <span class="arrow">▼</span></div><div class="faq-a"><p>Zéro frais cachés. Votre abonnement (79/199/299€) couvre TOUT : configuration, maintenance, monitoring, support. Le coût d'infrastructure réel est de ~3-5€/mois (SMS Twilio à 0,04€ pièce + emails SendGrid gratuits). Ce coût est inclus dans votre abonnement. Pas de frais de setup. Pas de frais de résiliation. C'est comme un forfait téléphone tout compris — vous connaissez le prix à l'avance, point final.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Et si ça ne marche pas ? <span class="arrow">▼</span></div><div class="faq-a"><p><strong>Garantie 30 jours.</strong> Si on ne démontre pas de résultats mesurables en 30 jours (rappels envoyés, no-shows réduits, avis collectés), on vous rembourse. On est confiant parce que les données sont de notre côté : un SMS de rappel est lu en 4 minutes (95% de taux d'ouverture), et 90% des propriétaires VEULENT recevoir des alertes vaccins (source CaptainVet). Ce n'est pas de la magie — c'est des maths.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">En combien de temps je vois des résultats ? <span class="arrow">▼</span></div><div class="faq-a"><p><strong>Dès le premier jour</strong> pour les rappels RDV et la collecte d'avis — les SMS partent immédiatement. Pour les rappels vaccins, comptez 2-3 semaines (le temps que les échéances J-30 arrivent). Le premier rapport mensuel vous montrera le nombre exact de rappels envoyés, de no-shows évités, et d'avis collectés. C'est comme planter une graine : l'arrosage automatique démarre tout de suite, mais la fleur pousse en quelques semaines.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Mes propriétaires ne vont pas être agacés ? <span class="arrow">▼</span></div><div class="faq-a"><p><strong>90% veulent recevoir ces rappels</strong> (CaptainVet). Comme quand votre dentiste vous envoie un SMS — reconnaissant, pas agacé. Chaque message contient un lien de désinscription en 1 clic.</p></div></div>
+
+    <div class="faq" onclick="this.classList.toggle('open')"><div class="faq-q">Pourquoi pas Doctolib ? <span class="arrow">▼</span></div><div class="faq-a"><p>Doctolib = prise de RDV. Nous = <strong>tout le reste</strong> : rappels vaccins auto, collecte avis Google, briefing quotidien, veille réputation. Complémentaires, pas concurrents.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="sec sec-a" id="contact">
+  <div class="ctn">
+    <div class="cta-box reveal-s">
+      <h2 style="margin-bottom:8px">Prêt à récupérer 1 400€/mois ?</h2>
+      <p style="color:var(--t2);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto">15 minutes d'appel. On analyse votre situation. Si ça fait sens, on démarre sous 10 jours. Si ça ne fait pas sens, on vous le dit honnêtement.</p>
+      <a href="REMPLACER_PAR_TON_LIEN_CALENDLY" class="cta-btn">Réserver un appel de 15 min →</a>
+      <p style="font-size:.78rem;color:var(--t3);margin-top:14px">Pas de pression. Pas d'engagement. Juste les chiffres.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="ctn">
+    <p>VetAI — Automation pour cliniques vétérinaires</p>
+    <p>Données : Ordre National des Vétérinaires · FACCO/Odoxa 2025 · Vokare · AAHA · CaptainVet · CNIL</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT — 15 ANIMATIONS
+     ═══════════════════════════════════════ -->
+<script>
+(function(){
+  'use strict';
+
+  // ═══ 1. SCROLL REVEAL ═══
+  const reveals = document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s,.stagger');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(el=>obs.observe(el));
+
+  // ═══ 2. ANIMATED COUNTERS ═══
+  const counters = document.querySelectorAll('.counter');
+  const countObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target,target=parseInt(el.dataset.target),duration=1500;
+        let start=0;const step=target/duration*16;
+        const anim=()=>{start+=step;if(start<target){el.textContent=Math.floor(start);requestAnimationFrame(anim)}else{el.textContent=target}};
+        anim();countObs.unobserve(el);
+      }
+    })
+  },{threshold:0.5});
+  counters.forEach(c=>countObs.observe(c));
+
+  // ═══ 3. PROGRESS BARS ═══
+  const progs = document.querySelectorAll('.prog-fill');
+  const progObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.width+'%';progObs.unobserve(e.target)}})
+  },{threshold:0.5});
+  progs.forEach(p=>progObs.observe(p));
+
+  // ═══ 4. FAQ SMOOTH TOGGLE ═══
+  // Handled by CSS max-height + onclick class toggle
+
+  // (notifications retirées)
+
+  // ═══ 6. SMOOTH SCROLL ═══
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})
+  });
+
+  // ═══ 7. PARALLAX HERO ═══
+  window.addEventListener('scroll',()=>{
+    const s=window.scrollY;
+    const hero=document.querySelector('.hero');
+    if(hero&&s<800){hero.style.backgroundPositionY=s*0.3+'px'}
+  },{passive:true});
+
+  // ═══ 8. TILT EFFECT (3D) ═══
+  document.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(800px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave',()=>{el.style.transform=''});
+  });
+
+  // ═══ 9. NAV HIGHLIGHT ON SCROLL ═══
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(a => { a.style.background = a.getAttribute('href') === '#' + current ? 'rgba(22,163,74,.1)' : ''; a.style.color = a.getAttribute('href') === '#' + current ? 'var(--g)' : ''; });
+  }, {passive: true});
+
+  // ═══ 10. URGENCY BANNER ROTATE ═══
+  const urgTexts = [
+    'Offre premiers adopteurs : audit offert (500€) + 1er mois gratuit',
+    'Plus que 7 places disponibles — ne ratez pas cette offre',
+    'ROI garanti 7x ou remboursé — 0 risque pour vous',
+    '90% des propriétaires VEULENT recevoir des rappels vaccins (CaptainVet)'
+  ];
+  let ui = 0;
+  setInterval(() => {
+    ui = (ui + 1) % urgTexts.length;
+    const el = document.getElementById('urgency-text');
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = urgTexts[ui]; el.style.opacity = 1; }, 300);
+  }, 5000);
+  document.getElementById('urgency-text').style.transition = 'opacity .3s';
+
+})();
+
+// ═══ 11. ROI CALCULATOR ═══
+function updateCalc() {
+  const rappels = parseInt(document.getElementById('calc-rappels').value);
+  const noshow = parseInt(document.getElementById('calc-noshow').value);
+  const consult = parseInt(document.getElementById('calc-consult').value);
+
+  document.getElementById('calc-rappels-val').textContent = rappels;
+  document.getElementById('calc-noshow-val').textContent = noshow;
+  document.getElementById('calc-consult-val').textContent = consult;
+
+  const vaccinsRevenu = rappels * consult;
+  const noshowRevenu = noshow * 4 * (consult * 0.65);
+  const total = Math.round(vaccinsRevenu + noshowRevenu);
+  const roi = total > 0 ? Math.round(total / 79) : 0;
+
+  document.getElementById('calc-vaccins').textContent = vaccinsRevenu.toLocaleString('fr-FR') + '€';
+  document.getElementById('calc-noshows').textContent = Math.round(noshowRevenu).toLocaleString('fr-FR') + '€';
+  document.getElementById('calc-total').textContent = total.toLocaleString('fr-FR') + '€';
+  document.getElementById('calc-roi').textContent = roi + 'x';
+
+  // Animate the total
+  document.getElementById('calc-total').style.transform = 'scale(1.1)';
+  setTimeout(() => document.getElementById('calc-total').style.transform = 'scale(1)', 200);
+  document.getElementById('calc-total').style.transition = 'transform .2s';
+}
+</script>
+
+</body>
+</html>
